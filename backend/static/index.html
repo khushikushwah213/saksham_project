@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saksham API - Connection Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .status {
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.2em;
+        }
+        
+        .status.checking {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status.online {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status.offline {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .info-box {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .info-box p {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        
+        .endpoint {
+            background: #e9ecef;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .endpoint-method {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 0.9em;
+        }
+        
+        .get {
+            background: #28a745;
+            color: white;
+        }
+        
+        .post {
+            background: #007bff;
+            color: white;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin: 10px 10px 10px 0;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        code {
+            background: #f8f9fa;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e83e8c;
+        }
+        
+        .response-box {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            display: none;
+        }
+        
+        .response-box.show {
+            display: block;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Saksham API</h1>
+        <p class="subtitle">Backend for khushiteachergapevalution.lovable.app</p>
+        
+        <div id="status" class="status checking">
+            <span class="loading"></span> Checking connection...
+        </div>
+        
+        <div class="info-box">
+            <h3>📡 API Endpoints</h3>
+            <div class="endpoint">
+                <span class="endpoint-method get">GET</span>
+                <span>/</span> - Health check
+            </div>
+            <div class="endpoint">
+                <span class="endpoint-method get">GET</span>
+                <span>/docs</span> - Interactive API documentation
+            </div>
+            <div class="endpoint">
+                <span class="endpoint-method get">GET</span>
+                <span>/principal/overview</span> - Principal dashboard
+            </div>
+            <div class="endpoint">
+                <span class="endpoint-method get">GET</span>
+                <span>/teacher/overview</span> - Teacher dashboard
+            </div>
+            <div class="endpoint">
+                <span class="endpoint-method get">GET</span>
+                <span>/student/overview</span> - Student dashboard
+            </div>
+        </div>
+        
+        <div class="info-box">
+            <h3>🔗 Quick Links</h3>
+            <a href="/docs" class="btn" target="_blank">📚 API Documentation</a>
+            <a href="https://khushiteachergapevalution.lovable.app" class="btn btn-secondary" target="_blank">🌐 Lovable App</a>
+        </div>
+        
+        <div class="info-box">
+            <h3>🧪 Test Connection</h3>
+            <p>Click the button below to test the API connection:</p>
+            <button onclick="testConnection()" class="btn">Test API</button>
+            <div id="response" class="response-box"></div>
+        </div>
+        
+        <div class="info-box">
+            <h3>📝 How to Connect</h3>
+            <p>To connect your Lovable frontend to this backend:</p>
+            <ol style="margin-left: 20px; line-height: 2;">
+                <li>Deploy this backend to the internet (see <code>DEPLOYMENT_GUIDE.md</code>)</li>
+                <li>Get your deployed backend URL (e.g., from Railway or ngrok)</li>
+                <li>Update your Lovable app's <code>VITE_API_URL</code> environment variable</li>
+                <li>Test the connection from your Lovable app</li>
+            </ol>
+        </div>
+    </div>
+    
+    <script>
+        // Check backend status on load
+        async function checkStatus() {
+            const statusDiv = document.getElementById('status');
+            try {
+                const response = await fetch('/');
+                const data = await response.json();
+                
+                if (response.ok) {
+                    statusDiv.className = 'status online';
+                    statusDiv.innerHTML = '✅ Backend is ONLINE and ready!';
+                } else {
+                    statusDiv.className = 'status offline';
+                    statusDiv.innerHTML = '❌ Backend is offline';
+                }
+            } catch (error) {
+                statusDiv.className = 'status offline';
+                statusDiv.innerHTML = '❌ Cannot connect to backend';
+            }
+        }
+        
+        // Test connection and show response
+        async function testConnection() {
+            const responseDiv = document.getElementById('response');
+            responseDiv.className = 'response-box show';
+            responseDiv.innerHTML = '<span class="loading"></span> Testing connection...';
+            
+            try {
+                const response = await fetch('/');
+                const data = await response.json();
+                
+                responseDiv.innerHTML = `<strong>✅ Success!</strong>\n\n${JSON.stringify(data, null, 2)}`;
+            } catch (error) {
+                responseDiv.innerHTML = `<strong>❌ Error!</strong>\n\n${error.message}`;
+            }
+        }
+        
+        // Check status on page load
+        checkStatus();
+        
+        // Auto-refresh status every 10 seconds
+        setInterval(checkStatus, 10000);
+    </script>
+</body>
+</html>
